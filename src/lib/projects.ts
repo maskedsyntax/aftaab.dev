@@ -96,13 +96,6 @@ export const apps: Project[] = [
     url: "https://orbit.launchdoor.studio",
   },
   {
-    logo: "queriously",
-    name: "Queriously",
-    description: "A PDF reader that answers questions and cites the passage.",
-    detail: "Mac, open source",
-    url: "https://www.queriously.app",
-  },
-  {
     logo: "tidy",
     name: "Tidy",
     description: "A calendar that also runs your scripts.",
