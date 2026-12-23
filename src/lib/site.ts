@@ -1,19 +1,19 @@
-/** Canonical site URL — used for metadata, OG tags, and JSON-LD */
+/** Canonical site URL, used for metadata, OG tags, and JSON-LD */
 export const siteUrl = "https://aftaab.dev" as const;
 
 export const siteName = "Aftaab Siddiqui";
 
-/** Used in metadata.title default and OG title */
-export const siteTagline = "From idea to product." as const;
+export const siteTagline = "App developer and designer" as const;
 
 export const defaultDescription =
-  "Aftaab Siddiqui — indie iOS and mobile engineer based in India. Native Swift and SwiftUI apps, cross-platform Flutter apps, designed and shipped to the App Store end to end. Available for client work.";
+  "Aftaab Siddiqui is an independent developer and product designer in India. He makes apps for iPhone, Mac, Apple Watch and Android, and open-source tools for developers.";
 
-/** Social handles — used by Twitter card metadata + JSON-LD sameAs */
 export const socials = {
-  github: "https://github.com/MaskedSyntax",
+  email: "aftaab@aftaab.dev",
+  github: "https://github.com/maskedsyntax",
   linkedin: "https://www.linkedin.com/in/aftaabsiddiqui/",
   x: "https://x.com/aftaab___",
   xHandle: "@aftaab___",
-  email: "aftaab@aftaab.dev",
+  threads: "https://www.threads.com/@aftaab___",
+  kofi: "https://ko-fi.com/aftaabsiddiqui",
 } as const;

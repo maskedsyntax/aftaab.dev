@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import type { FunPick } from "@/lib/fun-picks";
 import { funKindLabel } from "@/lib/fun-picks";
 import { FunExperienceBody } from "./experiences/fun-experience-body";
@@ -12,7 +11,6 @@ export function FunExperienceShell({ pick }: { pick: FunPick }) {
         href="/fun"
         className="mb-8 inline-flex items-center gap-2 font-mono text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
         Fun
       </Link>
       <header className="border-b border-border pb-6">

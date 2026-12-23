@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useCallback, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, RotateCcw } from "lucide-react";
 
 // ─── grid constants ───────────────────────────────────────────────────────────
 const COLS = 20;
@@ -19,31 +18,16 @@ const L: Pt = { x: -1, y: 0 };
 const U: Pt = { x: 0, y: -1 };
 const D: Pt = { x: 0, y: 1 };
 
-// ─── canvas colours (hardcoded — CSS vars aren't readable by canvas) ──────────
-const BG       = "#09090b";
-const GRID     = "rgba(255,255,255,0.028)";
-const SNAKE_H  = "#6366f1";
-const FOOD_COL = "#f97316";
+// Chosen to read on both the light and dark board, so a theme change needs no redraw.
+const DOT = "rgba(138,138,148,0.22)";
+const SNAKE = "138,138,148";
+const FOOD = "#f5a800";
 
 function randomFood(snake: Pt[]): Pt {
   let p: Pt;
   do { p = { x: (Math.random() * COLS) | 0, y: (Math.random() * ROWS) | 0 }; }
   while (snake.some(s => s.x === p.x && s.y === p.y));
   return p;
-}
-
-function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
 }
 
 type Phase = "idle" | "playing" | "dead";
@@ -81,43 +65,22 @@ export function Snake404() {
     const ctx = canvas.getContext("2d")!;
     const { snake, food } = gs.current;
 
-    // background
-    ctx.fillStyle = BG;
-    ctx.fillRect(0, 0, W, H);
-
-    // subtle grid lines
-    ctx.strokeStyle = GRID;
-    ctx.lineWidth = 0.5;
-    for (let i = 1; i < COLS; i++) {
-      ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, H); ctx.stroke();
-    }
-    for (let j = 1; j < ROWS; j++) {
-      ctx.beginPath(); ctx.moveTo(0, j * CELL); ctx.lineTo(W, j * CELL); ctx.stroke();
-    }
-
-    // food — glowing orb
-    const fx = food.x * CELL + CELL / 2;
-    const fy = food.y * CELL + CELL / 2;
-    const glow = ctx.createRadialGradient(fx, fy, 0, fx, fy, CELL);
-    glow.addColorStop(0, `${FOOD_COL}cc`);
-    glow.addColorStop(1, "transparent");
-    ctx.beginPath(); ctx.arc(fx, fy, CELL, 0, Math.PI * 2);
-    ctx.fillStyle = glow; ctx.fill();
-    ctx.beginPath(); ctx.arc(fx, fy, CELL / 2 - 2, 0, Math.PI * 2);
-    ctx.fillStyle = FOOD_COL; ctx.fill();
-
-    // snake segments — fade opacity toward tail
-    snake.forEach((seg, i) => {
-      const isHead = i === 0;
-      const alpha  = isHead ? 1 : Math.max(0.2, 1 - (i / snake.length) * 0.75);
-      const pad    = isHead ? 1 : 2;
-      const radius = isHead ? 6 : 4;
-      ctx.fillStyle = isHead
-        ? SNAKE_H
-        : `rgba(99,102,241,${alpha.toFixed(2)})`;
-      rr(ctx, seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, radius);
+    const dot = (x: number, y: number, r: number, fill: string) => {
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.arc((x + 0.5) * CELL, (y + 0.5) * CELL, r, 0, Math.PI * 2);
       ctx.fill();
+    };
+
+    ctx.clearRect(0, 0, W, H);
+    for (let x = 0; x < COLS; x++) {
+      for (let y = 0; y < ROWS; y++) dot(x, y, 1.6, DOT);
+    }
+    snake.forEach((seg, i) => {
+      const fade = 1 - (i / snake.length) * 0.6;
+      dot(seg.x, seg.y, i === 0 ? 9 : 7.5, `rgba(${SNAKE},${fade.toFixed(2)})`);
     });
+    dot(food.x, food.y, 8, FOOD);
   }, []);
 
   // ── stop ticker ───────────────────────────────────────────────────────────
@@ -223,105 +186,45 @@ export function Snake404() {
   useEffect(() => { draw(); return stop; }, [draw, stop]);
 
   return (
-    <div className="flex w-full max-w-[420px] flex-col items-center gap-5">
-      {/* Page header */}
-      <div className="w-full">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground/50">
-          Error · 404
-        </p>
-        <div className="mt-2 flex items-end justify-between gap-4">
-          <h1 className="font-serif italic font-normal text-[2rem] leading-tight tracking-tight text-foreground sm:text-[2.4rem]">
-            Page not found
-          </h1>
-          {phase === "playing" && (
-            <p className="mb-1 shrink-0 font-mono text-[12px] text-muted-foreground">
-              <span className="font-semibold text-foreground">{score}</span> pts
-            </p>
-          )}
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-[400px]">
+      <h1 className="text-[2rem] font-medium leading-tight tracking-[-0.03em]">
+        This page doesn’t exist
+      </h1>
+      <p className="mt-3 text-soft">
+        Go back to the{" "}
+        <Link href="/" className="text-link">
+          home page
+        </Link>
+        , or play a round of snake.
+      </p>
 
-      {/* Canvas */}
-      <div className="relative w-full overflow-hidden rounded-2xl border border-border/70 bg-[#09090b]">
+      <div className="relative mt-8 overflow-hidden rounded-3xl bg-wash">
         <canvas
           ref={canvasRef}
           width={W}
           height={H}
-          className="w-full touch-none select-none"
+          className="block w-full touch-none select-none"
+          aria-label="Snake game"
         />
-
-        {/* Idle overlay */}
-        {phase === "idle" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/60 backdrop-blur-[2px]">
-            <span className="text-4xl" aria-hidden>🐍</span>
-            <p className="font-display text-[15px] font-semibold text-foreground">
-              While you&apos;re here…
-            </p>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-              Press any key · or tap to play
-            </p>
-          </div>
-        )}
-
-        {/* Game-over overlay */}
-        {phase === "dead" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-background/70 backdrop-blur-[2px]">
-            <p className="font-display text-[15px] font-semibold text-foreground">
-              Game over
-            </p>
-            <div className="font-mono text-[12px] text-muted-foreground text-center space-y-0.5">
-              <p>Score: <span className="font-semibold text-foreground">{score}</span></p>
-              {best > 0 && (
-                <p>Best: <span className="font-semibold text-foreground">{best}</span></p>
-              )}
-            </div>
-            <button
-              onClick={startGame}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-foreground transition-all hover:-translate-y-0.5 hover:border-foreground/20"
-            >
-              <RotateCcw className="h-3 w-3" />
-              Play again
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* D-pad for mobile */}
-      <div className="grid grid-cols-3 gap-1.5 sm:hidden" aria-label="Game controls">
-        {[
-          { dir: U, label: "▲", col: 2, row: 1 },
-          { dir: L, label: "◀", col: 1, row: 2 },
-          { dir: D, label: "▼", col: 2, row: 2 },
-          { dir: R, label: "▶", col: 3, row: 2 },
-        ].map(({ dir, label, col, row }) => (
+        {phase !== "playing" && (
           <button
-            key={label}
-            aria-label={label}
-            style={{ gridColumn: col, gridRow: row }}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              const s = gs.current;
-              if (s.phase !== "playing") { startGame(); return; }
-              if (dir.x === -s.dir.x && dir.y === -s.dir.y) return;
-              s.next = dir;
-            }}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/70 bg-card text-[12px] text-muted-foreground transition-colors active:bg-accent active:text-foreground"
+            type="button"
+            onClick={startGame}
+            className="absolute inset-0 grid place-items-center"
           >
-            {label}
+            <span className="rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-paper">
+              {phase === "dead" ? "Play again" : "Play"}
+            </span>
           </button>
-        ))}
+        )}
       </div>
-
-      {/* Nav links */}
-      <div className="flex items-center gap-5 font-mono text-[11px] text-muted-foreground/60">
-        <Link href="/" className="inline-flex items-center gap-1 transition-colors hover:text-foreground">
-          <ArrowLeft className="h-3 w-3" /> Home
-        </Link>
-        <span aria-hidden>·</span>
-        <Link href="/projects" className="inline-flex items-center gap-1 transition-colors hover:text-foreground">
-          Work <ArrowUpRight className="h-3 w-3" />
-        </Link>
-      </div>
+      <p className="mt-3 flex justify-between text-sm tabular-nums text-soft">
+        <span>Arrow keys or swipe</span>
+        <span>
+          Score {score}
+          {best > 0 && `, best ${best}`}
+        </span>
+      </p>
     </div>
   );
 }

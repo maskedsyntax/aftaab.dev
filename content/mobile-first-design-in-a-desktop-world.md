@@ -2,7 +2,7 @@
 id: "2"
 title: "Mobile-First Design in a Desktop World"
 date: "18-04-2026"
-description: "Why mobile-first is no longer just a trend, but a necessity for modern full-stack development."
+description: "Starting with the smallest screen, and what that changes about how you build."
 ---
 
 We often hear the phrase "mobile-first," but in practice, many developers still build on large 27-inch monitors and treat mobile as an afterthought—a series of media queries to "fix" the layout for smaller screens. 

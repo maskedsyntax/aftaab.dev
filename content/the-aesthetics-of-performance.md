@@ -2,7 +2,7 @@
 id: "4"
 title: "The Aesthetics of Performance"
 date: "12-04-2026"
-description: "Why speed is not just a technical metric, but a fundamental pillar of great user experience design."
+description: "How speed shapes the way a product feels to use."
 ---
 
 As a designer, I care about typography, whitespace, and color theory. As a developer, I care about bundle sizes, server-side rendering, and caching strategies. For a long time, these were seen as two different conversations: one about "how it looks" and one about "how it works."

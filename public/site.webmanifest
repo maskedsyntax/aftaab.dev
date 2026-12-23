@@ -1,11 +1,11 @@
 {
   "name": "Aftaab Siddiqui",
   "short_name": "Aftaab",
-  "description": "Product designer and full-stack engineer. Web and mobile products from first interface to shipped code.",
+  "description": "Apps, open-source tools and writing by Aftaab Siddiqui.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f9fb",
-  "theme_color": "#141414",
+  "background_color": "#ffffff",
+  "theme_color": "#1a1a1d",
   "icons": [
     {
       "src": "/favicons/favicon-16x16.png",

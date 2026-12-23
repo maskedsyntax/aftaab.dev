@@ -11,7 +11,7 @@ export const size = {
 
 export const contentType = "image/png";
 
-export const alt = "Aftaab Siddiqui — Blog post";
+export const alt = "Blog post by Aftaab Siddiqui";
 
 export function generateStaticParams() {
   return getAllBlogs().map((p) => ({ slug: p.slug }));
@@ -25,12 +25,7 @@ export default function BlogOpenGraphImage({
   const post = getBlogBySlug(params.slug);
   return new ImageResponse(
     (
-      <OgBrandImage
-        eyebrow={post?.date ? `Blog · ${post.date}` : "Blog"}
-        title={post?.title?.trim() ?? "Post"}
-        subtitle={post?.description?.trim() ?? "A note from Aftaab Siddiqui."}
-        footerNote="aftaab.dev/blog"
-      />
+      <OgBrandImage title={post?.title?.trim() ?? "Writing"} subtitle="Aftaab Siddiqui" />
     ),
     { ...size }
   );

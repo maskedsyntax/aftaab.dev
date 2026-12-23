@@ -6,35 +6,17 @@ const nextConfig: NextConfig = {
    * runtime errors like `isSpace is not defined`). Node resolves the real CJS build.
    */
   serverExternalPackages: ["markdown-it"],
-  experimental: {
-    optimizePackageImports: ["lucide-react"],
-  },
-  /**
-   * Dev-only badges sit bottom-left, on top of the phone nav bar's first
-   * item. Drop the static-route badge; keep build activity, out of the way.
-   */
   devIndicators: {
     appIsrStatus: false,
-    buildActivityPosition: "top-right",
   },
-  /**
-   * Case studies retired when the site refocused on the apps. Each product
-   * still appears on /projects, so send the old slugs there rather than 404.
-   */
+  /** The site is one page plus the blog; older routes land on their section. */
   async redirects() {
-    const retired = [
-      "cairnly",
-      "botttle",
-      "apimask",
-      "queriously",
-      "trelay",
-      "openconduit",
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/apps", destination: "/#apps", permanent: true },
+      { source: "/projects", destination: "/#apps", permanent: true },
+      { source: "/projects/:slug", destination: "/#apps", permanent: true },
     ];
-    return retired.map((slug) => ({
-      source: `/projects/${slug}`,
-      destination: "/projects",
-      permanent: true,
-    }));
   },
   /** Reduces dev rebuild thrash (webpack fallback only; default dev uses Turbopack). */
   webpack: (config, { dev }) => {

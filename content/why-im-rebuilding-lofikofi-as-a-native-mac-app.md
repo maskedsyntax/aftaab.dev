@@ -2,7 +2,7 @@
 id: "24"
 title: "Why I'm Rebuilding Lofikofi as a Native Mac App"
 date: "28-09-2026"
-description: "The native Mac rebuild is about more than a new interface: it has to preserve the local workspace people already made."
+description: "What it takes to rebuild a Flutter Mac app natively while keeping the workspaces people already made."
 ---
 
 Lofikofi puts a focus timer, ambient sound, local music, boards, and small tasks in one place. Its published Mac app began in Flutter. That let me build the product and find its shape. I am now working on a native Mac version, and the difficult part is not drawing the same screens in SwiftUI.

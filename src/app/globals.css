@@ -3,314 +3,181 @@
 @tailwind utilities;
 
 @layer base {
-    /* Light: warm paper white — gallery, not editor canvas */
-    :root {
-        --background: 40 28% 97%;
-        --foreground: 228 20% 10%;
-        --card: 40 30% 99%;
-        --card-foreground: 228 20% 10%;
-        --popover: 40 30% 99%;
-        --popover-foreground: 228 20% 10%;
-        /* Teal accent — slightly deeper, less neon than before */
-        --primary: 188 60% 30%;
-        --primary-foreground: 40 35% 99%;
-        --secondary: 36 22% 92%;
-        --secondary-foreground: 228 18% 14%;
-        --muted: 36 22% 94%;
-        --muted-foreground: 225 10% 38%;
-        --accent: 188 32% 91%;
-        --accent-foreground: 228 22% 12%;
-        --destructive: 0 72% 48%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 33 18% 86%;
-        --input: 33 18% 86%;
-        --ring: 188 60% 30%;
-        /* Warm secondary accent — amber — for human/designed moments */
-        --warm: 28 85% 55%;
-        --warm-foreground: 28 50% 14%;
-        --warm-soft: 32 90% 94%;
-        --chart-1: 188 60% 36%;
-        --chart-2: 28 72% 50%;
-        --chart-3: 215 42% 46%;
-        --chart-4: 152 36% 42%;
-        --chart-5: 12 60% 48%;
-        --radius: 0.625rem;
+  :root {
+    --paper: 255 255 255;
+    --wash: 243 243 245;
+    --ink: 24 24 27;
+    --soft: 102 102 110;
+    --line: 226 226 230;
+    --sun: 245 168 0;
+  }
+
+  .dark {
+    --paper: 26 26 29;
+    --wash: 40 40 45;
+    --ink: 236 236 238;
+    --soft: 160 160 170;
+    --line: 56 56 62;
+    --sun: 255 196 61;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-[17px] text-ink antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--sun) / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--sun));
+    outline-offset: 3px;
+  }
+
+  canvas {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* What sits at the end of a row: platforms, languages, dates */
+  .row-detail {
+    @apply font-mono text-[13px] tracking-[-0.01em] text-soft;
+  }
+
+  /* On phones the description drops under the name. */
+  .project-row {
+    @apply grid items-center gap-x-3 leading-6;
+    grid-template: "logo name detail" auto ". description description" auto / 24px 1fr auto;
+  }
+
+  .project-logo {
+    grid-area: logo;
+  }
+
+  .project-description {
+    grid-area: description;
+  }
+
+  .project-detail {
+    grid-area: detail;
+  }
+
+  @screen sm {
+    .project-row {
+      grid-template: "logo name description detail" auto / auto auto minmax(
+          0,
+          1fr
+        ) auto;
+      column-gap: 0;
     }
 
-    /* Dark: neutral near-black. The teal + amber accents do the colour work. */
-    .dark {
-        --background: 0 0% 7%;
-        --foreground: 0 0% 93%;
-        --card: 0 0% 10%;
-        --card-foreground: 0 0% 93%;
-        --popover: 0 0% 10%;
-        --popover-foreground: 0 0% 93%;
-        --primary: 188 60% 56%;
-        --primary-foreground: 0 0% 7%;
-        --secondary: 0 0% 13%;
-        --secondary-foreground: 0 0% 90%;
-        --muted: 0 0% 12%;
-        --muted-foreground: 0 0% 60%;
-        --accent: 0 0% 14%;
-        --accent-foreground: 0 0% 93%;
-        --destructive: 0 55% 42%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 17%;
-        --input: 0 0% 17%;
-        --ring: 188 60% 56%;
-        /* Warm accent stays saturated so it still pops as an accent */
-        --warm: 28 90% 62%;
-        --warm-foreground: 0 0% 10%;
-        --warm-soft: 28 30% 16%;
-        --chart-1: 188 60% 58%;
-        --chart-2: 28 80% 62%;
-        --chart-3: 215 46% 60%;
-        --chart-4: 152 36% 54%;
-        --chart-5: 12 58% 58%;
-    }
-}
-
-@layer base {
-    * {
-        @apply border-border;
+    .project-logo {
+      margin-right: 0.875rem;
     }
 
-    body {
-        @apply bg-background text-foreground;
-        overflow-x: clip;
+    .project-description {
+      @apply truncate;
     }
 
-    ::selection {
-        background: hsl(var(--primary) / 0.22);
-        color: hsl(var(--foreground));
+    .project-description::before {
+      content: "/";
+      content: "/" / "";
+      margin-inline: 0.55em;
+      opacity: 0.55;
     }
+
+    .project-detail {
+      margin-left: 1.5rem;
+    }
+  }
+
+  @screen lg {
+    .columns-3-aligned {
+      @apply grid grid-cols-3 gap-x-10;
+    }
+
+    /*
+     * The intro is exactly as tall as the photo: the capitals of the name meet
+     * its top edge and the links' baseline meets its bottom. The negative
+     * margins remove the space the font leaves above and below.
+     */
+    .intro {
+      @apply flex flex-col;
+      height: 0;
+      min-height: 100%;
+    }
+
+    .intro h1 {
+      margin-top: -0.1655em;
+    }
+
+    .intro-links {
+      margin-bottom: -0.441em;
+    }
+  }
+
+  .section {
+    @apply mt-20 sm:mt-24;
+  }
+
+  .section-title {
+    @apply text-2xl font-medium tracking-[-0.025em];
+  }
+
+  .nav-link {
+    @apply transition-colors hover:text-ink;
+  }
+
+  .text-link {
+    @apply text-ink underline decoration-soft/40 decoration-1 underline-offset-4 transition-colors hover:decoration-sun;
+  }
+
+  .logo-tile {
+    border-radius: 23%;
+    box-shadow: 0 0 0 1px rgb(var(--ink) / 0.08);
+  }
+
+  /* Pointing at one row quiets the others. */
+  .dim-list li {
+    transition: opacity 240ms ease;
+  }
+
+  @media (hover: hover) {
+    .dim-list:hover li:not(:hover) {
+      opacity: 0.65;
+    }
+  }
+
+  .eclipse-disc {
+    transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark .eclipse-disc {
+    transform: translate(-8px, 8px);
+  }
 }
 
-/* ── bottom fade above the floating navbar ── */
-.page-content {
-    position: relative;
-}
-
-.page-content::after {
-    content: "";
-    position: fixed;
-    inset-inline: 0;
-    bottom: 0;
-    height: 72px;
-    pointer-events: none;
-    z-index: 1;
-    background: linear-gradient(
-        to bottom,
-        hsl(var(--background) / 0) 0%,
-        hsl(var(--background) / 0.85) 60%,
-        hsl(var(--background)) 100%
-    );
-}
-
-/* ── prose blockquotes ── */
-blockquote {
-    border-left: 3px solid hsl(var(--border));
-    padding-left: 1rem;
-    margin: 1.25rem 0;
-    font-style: italic;
-    color: hsl(var(--muted-foreground));
-}
-
-blockquote p {
-    margin: 0;
-}
-
-.dark blockquote {
-    border-left-color: hsl(var(--border));
-    color: hsl(var(--muted-foreground));
-}
-
-/* ── hero aurora: two soft wash gradients (teal + warm)
-   Breaks out of its max-width parent so the gradient spans the full viewport.
-   Radial gradients fade to transparent well before the edges of a 100vw
-   container, so there is no visible rectangle boundary at any screen width. */
-.hero-aurora {
-    position: absolute;
-    top: -140px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100vw;
-    height: 680px;
-    pointer-events: none;
-    z-index: 0;
-    background:
-        radial-gradient(ellipse 40% 60% at 15% 20%, hsl(var(--primary) / 0.13) 0%, transparent 70%),
-        radial-gradient(ellipse 25% 40% at 78% 50%, hsl(var(--warm) / 0.10) 0%, transparent 68%),
-        radial-gradient(ellipse 18% 30% at 60% 10%, hsl(var(--primary) / 0.06) 0%, transparent 60%);
-}
-
-.dark .hero-aurora {
-    background:
-        radial-gradient(ellipse 40% 60% at 15% 20%, hsl(var(--primary) / 0.15) 0%, transparent 70%),
-        radial-gradient(ellipse 25% 40% at 78% 50%, hsl(var(--warm) / 0.12) 0%, transparent 68%),
-        radial-gradient(ellipse 18% 30% at 60% 10%, hsl(var(--primary) / 0.07) 0%, transparent 60%);
-}
-
-/* ── grain overlay for a softer, more tactile surface ── */
-.surface-grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.04;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-.dark .surface-grain {
-    opacity: 0.07;
-}
-
-/* ── highlight.js syntax highlighting ── */
-.hljs {
-    display: block;
-    overflow-x: auto;
-    padding: 1.25rem;
-    font-family: var(--font-geist-mono);
-    @apply rounded-xl border border-border;
-}
-
-/* Light theme (github) - adjacent colors */
-.hljs-comment,
-.hljs-quote {
-    color: #6a737d;
-    font-style: italic;
-}
-
-.hljs-keyword,
-.hljs-selector-tag {
-    color: #d73a49;
-}
-
-.hljs-string,
-.hljs-doctag,
-.hljs-template-variable,
-.hljs-addition {
-    color: #032f62;
-}
-
-.hljs-title,
-.hljs-section,
-.hljs-selector-id {
-    color: #6f42c1;
-}
-
-.hljs-variable,
-.hljs-template-tag,
-.hljs-bullet,
-.hljs-name,
-.hljs-type,
-.hljs-attribute,
-.hljs-number,
-.hljs-symbol {
-    color: #e36209;
-}
-
-/* Dark theme (atom-one-dark adjacent) */
-.dark .hljs {
-    background: transparent;
-    color: #abb2bf;
-}
-
-.dark .hljs-comment,
-.dark .hljs-quote {
-    color: #5c6370;
-}
-
-.dark .hljs-keyword,
-.dark .hljs-selector-tag,
-.dark .hljs-builtin-name {
-    color: #c678dd;
-}
-
-.dark .hljs-string,
-.dark .hljs-doctag,
-.dark .hljs-template-variable,
-.dark .hljs-addition {
-    color: #98c379;
-}
-
-.dark .hljs-title,
-.dark .hljs-section,
-.dark .hljs-selector-id {
-    color: #61afef;
-}
-
-.dark .hljs-variable,
-.dark .hljs-template-tag,
-.dark .hljs-bullet,
-.dark .hljs-name,
-.dark .hljs-type,
-.dark .hljs-attribute,
-.dark .hljs-number,
-.dark .hljs-symbol {
-    color: #d19a66;
-}
-
-.dark .hljs-attr,
-.dark .hljs-variable,
-.dark .hljs-template-variable,
-.dark .hljs-type,
-.dark .hljs-selector-class,
-.dark .hljs-selector-attr,
-.dark .hljs-selector-pseudo,
-.dark .hljs-number {
-    color: #d19a66;
-}
-
-.dark .hljs-string,
-.dark .hljs-bullet,
-.dark .hljs-subst,
-.dark .hljs-title,
-.dark .hljs-section,
-.dark .hljs-emphasis,
-.dark .hljs-type,
-.dark .hljs-built_in,
-.dark .hljs-builtin-name,
-.dark .hljs-selector-attr,
-.dark .hljs-selector-pseudo,
-.dark .hljs-addition,
-.dark .hljs-variable,
-.dark .hljs-template-tag,
-.dark .hljs-template-variable {
-    color: #98c379;
-}
-
-.dark .hljs-link,
-.dark .hljs-title,
-.dark .hljs-section,
-.dark .hljs-attribute {
-    color: #61afef;
-}
-
-.dark .hljs-keyword,
-.dark .hljs-selector-tag {
-    color: #c678dd;
-}
-
-
-/* ── hero icon marquee: two copies of the row slide left by exactly one copy,
-   so the loop has no seam. Pauses on hover; stills for reduced motion. */
-@keyframes icon-marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-}
-
-.icon-marquee-track {
-    animation: icon-marquee 40s linear infinite;
-}
-
-.icon-marquee:hover .icon-marquee-track {
-    animation-play-state: paused;
+/* The theme change is a circle opening from the toggle, so skip the crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .icon-marquee-track {
-        animation: none;
-    }
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
 }

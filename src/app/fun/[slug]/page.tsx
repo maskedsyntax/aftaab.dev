@@ -1,7 +1,5 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PageTransition } from "@/components/page-transition";
-import { SiteFooter } from "@/components/site-footer";
 import { FunExperienceShell } from "@/components/fun/fun-experience-shell";
 import { funPicks, getFunPickBySlug } from "@/lib/fun-picks";
 import { siteName, siteUrl } from "@/lib/site";
@@ -43,8 +41,7 @@ export default async function FunExperiencePage({ params }: Props) {
   };
 
   return (
-    <PageTransition>
-      <div className="min-h-screen bg-background">
+      <div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -54,8 +51,6 @@ export default async function FunExperiencePage({ params }: Props) {
         <main className="container mx-auto max-w-5xl px-5 pb-24 pt-12 sm:px-6 sm:pt-16">
           <FunExperienceShell pick={pick} />
         </main>
-        <SiteFooter />
       </div>
-    </PageTransition>
   );
 }

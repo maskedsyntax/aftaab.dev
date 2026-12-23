@@ -2,22 +2,11 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllBlogs, getBlogBySlug } from "@/lib/getBlogs";
 import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
+import { Support } from "@/components/support";
+import { formatDate, toISODate } from "@/lib/dates";
+import { JsonLd } from "@/lib/json-ld";
 import { siteUrl, siteName } from "@/lib/site";
 import { renderBlogMarkdown } from "@/lib/render-markdown";
-
-function toISODate(ddmmyyyy: string): string {
-  const d = new Date(ddmmyyyy.split("-").reverse().join("-"));
-  if (Number.isNaN(d.getTime())) {
-    return new Date(0).toISOString();
-  }
-  return d.toISOString();
-}
-
-/** Safe inside `<script type="application/ld+json">` (avoids `</script>` breaking the tag). */
-function jsonLdStringify(value: object): string {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
-}
 
 interface PageProps {
   params: Promise<{
@@ -123,7 +112,7 @@ export default async function BlogPost({ params }: PageProps) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Blog",
+        name: "Writing",
         item: `${siteUrl}/blog`,
       },
       {
@@ -136,36 +125,29 @@ export default async function BlogPost({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdStringify(articleJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdStringify(breadcrumbJsonLd) }}
-      />
-      <main className="container mx-auto max-w-3xl px-5 pb-6 pt-12 sm:px-6 sm:pt-16">
-        <article className="prose prose-neutral dark:prose-invert mx-auto max-w-none lg:prose-lg">
-          <div className="not-prose mb-8">
-            <Link
-              href="/blog"
-              className="font-mono text-sm font-medium text-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground"
-            >
-              ← Blog
-            </Link>
-          </div>
-          <h1 className="font-semibold tracking-tight">{blog.title.trim()}</h1>
-          <p className="text-sm text-muted-foreground">{blog.date}</p>
-          <p className="lead !font-normal text-muted-foreground">
-            {safeDesc}
-          </p>
-          <hr className="my-8" />
-          <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
-        </article>
-      </main>
-
-      <SiteFooter />
-    </div>
+    <main className="mx-auto max-w-[640px] px-6 pt-10 sm:pt-16">
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
+      <article>
+        <h1 className="text-balance text-[2rem] font-medium leading-[1.12] tracking-[-0.03em] sm:text-[2.5rem]">
+          {blog.title.trim()}
+        </h1>
+        <time dateTime={datePublished.slice(0, 10)} className="mt-4 block text-soft">
+          {formatDate(blog.date)}
+        </time>
+        <div
+          className="prose mt-10 max-w-none"
+          dangerouslySetInnerHTML={{ __html: htmlContent }}
+        />
+      </article>
+      <div className="mt-16">
+        <Support>If this post was useful, you can buy me a coffee.</Support>
+      </div>
+      <p className="mt-12">
+        <Link href="/blog" className="text-link">
+          All posts
+        </Link>
+      </p>
+    </main>
   );
 }

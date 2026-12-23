@@ -3,7 +3,7 @@ import { OgBrandImage } from "@/lib/og-brand";
 
 export const runtime = "edge";
 
-export const alt = "Aftaab Siddiqui — Systems, tools, and products";
+export const alt = "Aftaab Siddiqui, app developer and designer";
 
 export const size = {
   width: 1200,

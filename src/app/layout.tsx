@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { Instrument_Serif, Bricolage_Grotesque } from "next/font/google";
+import { Geist_Mono, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { JsonLd } from "@/lib/json-ld";
 import {
   defaultDescription,
   siteName,
@@ -12,25 +13,22 @@ import {
   socials,
 } from "@/lib/site";
 
-const instrumentSerif = Instrument_Serif({
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-host-grotesk",
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-bricolage",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — ${siteTagline}`,
+    default: `${siteName}, ${siteTagline.toLowerCase()}`,
     template: `%s | ${siteName}`,
   },
   description: defaultDescription,
@@ -56,12 +54,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName,
-    title: `${siteName} — ${siteTagline}`,
+    title: `${siteName}, ${siteTagline.toLowerCase()}`,
     description: defaultDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} — ${siteTagline}`,
+    title: `${siteName}, ${siteTagline.toLowerCase()}`,
     description: defaultDescription,
     creator: socials.xHandle,
     site: socials.xHandle,
@@ -108,8 +106,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f9fb" },
-    { media: "(prefers-color-scheme: dark)", color: "#141414" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1a1d" },
   ],
 };
 
@@ -118,9 +116,9 @@ const personJsonLd = {
   "@type": "Person",
   name: siteName,
   url: siteUrl,
-  image: `${siteUrl}/opengraph-image`,
+  image: `${siteUrl}/portrait.webp`,
   description: defaultDescription,
-  jobTitle: "iOS & mobile engineer · Product designer",
+  jobTitle: "App developer and product designer",
   email: `mailto:${socials.email}`,
   address: {
     "@type": "PostalAddress",
@@ -140,7 +138,7 @@ const personJsonLd = {
     "Design systems",
     "App Store publishing",
   ],
-  sameAs: [socials.github, socials.linkedin, socials.x],
+  sameAs: [socials.github, socials.linkedin, socials.x, socials.threads],
 };
 
 const websiteJsonLd = {
@@ -153,10 +151,6 @@ const websiteJsonLd = {
   publisher: { "@type": "Person", name: siteName, url: siteUrl },
 };
 
-function jsonLdStringify(value: object): string {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
-}
-
 export default function RootLayout({
   children,
 }: {
@@ -166,22 +160,16 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable} ${bricolage.variable}`}
+      className={`${hostGrotesk.variable} ${geistMono.variable}`}
     >
-      <body className="font-sans antialiased" suppressHydrationWarning>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLdStringify(personJsonLd),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLdStringify(websiteJsonLd),
-          }}
-        />
-        <Providers>{children}</Providers>
+      <body>
+        <JsonLd data={personJsonLd} />
+        <JsonLd data={websiteJsonLd} />
+        <Providers>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </Providers>
       </body>
     </html>
   );

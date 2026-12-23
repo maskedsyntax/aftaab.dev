@@ -2,7 +2,7 @@
 id: "17"
 title: "The Tools I Actually Use to Run a One-Person Software Business"
 date: "08-05-2026"
-description: "Not a sponsored list. Just what I've ended up with after trying a lot of things, and why each one is still here."
+description: "The tools I've kept after trying a lot of others, and why each one is still here."
 ---
 
 Every few months I see a new version of the "tools I use" post, usually with affiliate links and a suspiciously positive assessment of everything on the list. This is not that. These are the things I actually use, why I use them, and where they fall short.

@@ -1,6 +1,4 @@
-import { PageTransition } from "@/components/page-transition";
 import type { Metadata } from "next";
-import { SiteFooter } from "@/components/site-footer";
 import { siteUrl } from "@/lib/site";
 import { funPicks } from "@/lib/fun-picks";
 import { FunTile } from "@/components/fun/fun-tile";
@@ -15,8 +13,7 @@ export const metadata: Metadata = {
 
 export default function FunPage() {
   return (
-    <PageTransition>
-      <div className="min-h-screen bg-background">
+      <div>
         <main className="container mx-auto max-w-5xl px-5 pb-24 pt-12 sm:px-6 sm:pt-16">
           <header className="mx-auto max-w-2xl text-center">
             <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
@@ -36,8 +33,6 @@ export default function FunPage() {
             ))}
           </ul>
         </main>
-        <SiteFooter />
       </div>
-    </PageTransition>
   );
 }
