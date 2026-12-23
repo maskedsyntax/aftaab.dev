@@ -5,7 +5,7 @@ date: "08-05-2026"
 description: "The tools I've kept after trying a lot of others, and why each one is still here."
 ---
 
-Every few months I see a new version of the "tools I use" post, usually with affiliate links and a suspiciously positive assessment of everything on the list. This is not that. These are the things I actually use, why I use them, and where they fall short.
+Every few months I see a new version of the "tools I use" post, usually with affiliate links and a suspiciously positive assessment of everything on the list. These are the things I actually use, why I use them, and where they fall short.
 
 I'm a solo builder. I design apps, build them, ship them, and handle the business side on my own. The stack I've landed on reflects that context.
 
@@ -41,7 +41,7 @@ I self-host more than most people would recommend. Cairnly, Botttle, OpenConduit
 
 ## For communication and client work
 
-I handle client communication almost entirely through email. Not because I think it's optimal but because it creates a paper trail, it's asynchronous in the right way, and it doesn't require a client to install anything.
+I handle client communication almost entirely through email. It may not be optimal, but it creates a paper trail, nobody has to reply right away, and it doesn't require a client to install anything.
 
 For more complex client projects I use **Loom** for video walkthroughs instead of live calls when I can. A recorded walkthrough can be paused, rewatched, and shared. A live demo requires scheduling and gives the client no time to think before responding.
 
@@ -61,7 +61,7 @@ For more complex client projects I use **Loom** for video walkthroughs instead o
 
 The tools I've kept share a few properties. They do one thing well rather than many things adequately. They don't require significant ongoing configuration to stay useful. They're cheap or free for the scale I'm operating at. And they get out of the way.
 
-The tools I've dropped were usually dropped because they created more work than they saved. A task manager that requires you to groom it is not saving you time. An analytics platform that requires a dedicated morning to interpret is not giving you useful information.
+The tools I've dropped were usually dropped because they created more work than they saved. A task manager that needs constant grooming costs more time than it saves, and so does an analytics platform that takes a whole morning to read.
 
 One of the underrated benefits of running a one-person operation is that your tooling choices are entirely your own. You're not constrained by what the team already uses or what was decided before you joined. If something isn't working, you can replace it next week without a migration meeting.
 

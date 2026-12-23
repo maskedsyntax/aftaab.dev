@@ -5,15 +5,13 @@ date: "28-09-2026"
 description: "What it takes to rebuild a Flutter Mac app natively while keeping the workspaces people already made."
 ---
 
-Lofikofi puts a focus timer, ambient sound, local music, boards, and small tasks in one place. Its published Mac app began in Flutter. That let me build the product and find its shape. I am now working on a native Mac version, and the difficult part is not drawing the same screens in SwiftUI.
-
-It is carrying someone's workspace across the change.
+Lofikofi puts a focus timer, ambient sound, local music, boards, and small tasks in one place. Its published Mac app began in Flutter. That let me build the product and find its shape. I am now working on a native Mac version, and the difficult part is carrying someone's workspace across the change.
 
 ## Why the Mac deserves its own implementation
 
 Lofikofi is a desktop app people leave open while doing something else. The details that matter are deeply tied to macOS: window behavior, keyboard shortcuts, audio playback, file access, dragging items around a board, and a timer that remains accurate when the computer sleeps.
 
-Flutter can build desktop software, and the existing app proves it. But a native shell gives me direct access to the platform behavior I want to tune. SwiftUI handles most of the interface; AppKit and system frameworks cover the places where desktop conventions matter. The aim is a calmer, more reliable Mac workspace, not a rewrite for its own sake.
+Flutter can build desktop software, and the existing app proves it. But a native shell gives me direct access to the platform behavior I want to tune. SwiftUI handles most of the interface; AppKit and system frameworks cover the places where desktop conventions matter. The aim is a calmer, more reliable Mac workspace.
 
 ## A rewrite has an obligation to old data
 

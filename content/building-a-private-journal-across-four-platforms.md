@@ -19,7 +19,7 @@ No automatic cloud sync is a real tradeoff. If someone uses more than one device
 
 ## The interface should respect the moment
 
-An entry might be written during a difficult few minutes, not during a calm session at a desk. That is why the writing surface cannot feel like an intake form. I wrote earlier about rebuilding the entry screen four times to find a balance between free writing and structured information. The privacy model follows the same principle: ask only for what the person needs to do now, and do not add a compulsory account step before they can begin.
+An entry might be written during a difficult few minutes, so the writing surface cannot feel like an intake form. I wrote earlier about rebuilding the entry screen four times to find a balance between free writing and structured information. The privacy model follows the same principle: ask only for what the person needs to do now, and do not add a compulsory account step before they can begin.
 
 The app also includes ERP practice and tracking tools. These can help someone reflect on patterns, but they are not a diagnosis or a substitute for professional care. Product language has to be careful here. A chart can help someone notice change; it should not pretend to interpret a person's entire recovery.
 
@@ -27,4 +27,4 @@ The app also includes ERP practice and tracking tools. These can help someone re
 
 Flutter gives Patterns a shared foundation across several devices. That helps maintain consistent data concepts and a familiar visual language. It does not remove the need to consider a phone used in a stressful moment, a tablet used for longer writing, or a Mac used to review a report.
 
-The lesson I keep returning to is that trust is built into defaults. A person should be able to open the app, write, and leave knowing where those words went. For Patterns, the answer is their device.
+A person should be able to open the app, write, and leave knowing where those words went. For Patterns, the answer is their device.

@@ -27,4 +27,4 @@ The same distinction matters for care plans. A fixed watering schedule inferred 
 
 Saying "I don't know" and stopping there is honest but not very helpful. Cambium tries to pair uncertainty with an action: inspect another part of the plant, compare symptoms, follow a practical care step, or re-check its condition later. Its recovery flow is built around that last idea: one image is a snapshot; progress needs comparison over time.
 
-The broader design problem is familiar outside plant care. AI outputs arrive with fluent language and neat layouts. Those qualities can hide weak evidence. The interface has to carry the limits of the answer as carefully as it carries the answer itself. Otherwise, the most polished screen is also the most misleading one.
+The broader design problem is familiar outside plant care. AI outputs arrive with fluent language and neat layouts. Those qualities can hide weak evidence. The interface has to carry the limits of the answer as carefully as it carries the answer itself. Otherwise a polished screen just makes a weak answer look reliable.

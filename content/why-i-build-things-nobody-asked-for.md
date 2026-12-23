@@ -7,13 +7,13 @@ description: "None of my apps started with market research. Here's why I think t
 
 A few weeks ago someone asked me how I validate ideas before building them. I gave a vague answer about talking to potential users, which was mostly untrue. The real answer is that I mostly build things I personally want to exist, without much validation at all.
 
-This is not advice. This is a confession with some reasoning attached.
+I'm not recommending it, but I do have my reasons.
 
 ## The origin story for most of my apps is embarrassing
 
 Lofikofi exists because I wanted a focus timer that also had ambient sounds and a Kanban board and a notes section, and I couldn't find one that worked the way I wanted. Rise and Rattle exists because I was bored one afternoon and thought making a board game in Flutter would be a good way to learn something. Splashy Sketchpad exists because I kept opening Xcode's pasteboard for quick sketches and thought there should be something better for that.
 
-None of these started with a survey. None of them emerged from user interviews. There was no problem statement document, no market sizing, no competitive analysis. There was just a person (me) wanting something to exist and deciding to make it.
+None of these started with a survey, user interviews or market sizing. I wanted something to exist and decided to make it.
 
 Patterns is the one that breaks the pattern slightly. That started from a longer period of thinking about mental health tools and what they get wrong, but it was still driven more by conviction than by data.
 
@@ -47,10 +47,10 @@ Because the alternative, building things other people tell me they want, has its
 
 When you build for a customer you interviewed, you're building for one person's description of their own behavior, which is not the same as their actual behavior. People are unreliable narrators of their own needs. They tell you what they think they want, which is filtered through what they think sounds reasonable, what they've seen before, and what they think you want to hear.
 
-When you build for yourself, you have the actual behavior, not the description of it. You know exactly when the existing solutions fail because you've been failing with them.
+When you build for yourself, you know exactly when the existing solutions fail because you've been failing with them.
 
 The apps I've built that I'm proudest of are the ones I built because I genuinely couldn't find something better. They're not all successful by conventional metrics. But they exist, they work, and at least one person (me) uses them and is glad they exist.
 
-That sounds like a low bar. Maybe it is. But it's a real bar, which is more than I can say for a lot of things that get built with careful validation and end up unused.
+That may be a low bar, but plenty of carefully validated products end up unused.
 
 I'll keep building things nobody asked for. The plan is to eventually get better at telling people they exist.

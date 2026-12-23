@@ -17,7 +17,7 @@ The core handles smooth strokes with curve interpolation and supports pressure-s
 
 Keeping that separation gave the project room to cross platforms. The Linux version uses its own desktop environment; the Mac version can adopt Mac conventions without pretending the drawing problem is unique to AppKit.
 
-## Native fit is more than a window frame
+## Fitting in on the Mac
 
 Moving a drawing tool to macOS involves details outside the canvas. Opening and saving a project should use the file model people expect. Exporting to PNG or PDF should produce a document they can actually use elsewhere. A sandboxed App Store build needs explicit access to user-selected files rather than broad access to the disk.
 

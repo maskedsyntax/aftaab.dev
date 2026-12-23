@@ -9,7 +9,7 @@ The last article here was about rewriting the same screen in Patterns four times
 
 I have a habit of treating a release as the moment the story is finished. In practice, release is usually when the interesting questions become visible. A feature that made sense in a design file has to survive real devices, app review, updates, and the ordinary routine of someone opening it again tomorrow.
 
-So this is a note from the middle of the work, not a victory lap.
+So this is a note from the middle of the work.
 
 ## The products became more specific
 
@@ -17,7 +17,7 @@ Tumble began as a slower camera: twelve shots in a daily roll, no instant review
 
 Cambium also moved beyond its first question. Naming a plant from a photo is useful, but the next question is usually whether the plant is healthy and what to do about it. The app now presents visible-health checks, care steps, and a way to compare progress over time. A photograph can support an estimate; it cannot make a diagnosis certain. Designing the language around that limit has been as important as designing the scan screen.
 
-Rezumate took a different turn. Resume analysis deals with names, contact details, and a person's work history. The iPhone app now parses, scores, suggests edits, and exports locally. That decision made privacy part of the implementation instead of a sentence on a landing page.
+Rezumate took a different turn. Resume analysis deals with names, contact details, and a person's work history. The iPhone app now parses, scores, suggests edits, and exports locally. The resume doesn't have to leave the phone for any of that.
 
 ## Revisiting existing work counts too
 

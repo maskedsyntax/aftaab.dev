@@ -7,19 +7,19 @@ description: "The WatchKit experience building Steepr's watch app. What extreme 
 
 When I decided Steepr needed a Watch app, I had never written a line of WatchKit code. I had a general understanding of SwiftUI and the basic architecture of iOS apps, but the Watch platform has different rules, different mental models, and in some ways a completely different philosophy about what an app is supposed to do.
 
-Building Steepr's Watch companion changed how I think about interface design. Not just for Watch apps, but for all of them.
+Building Steepr's Watch companion changed how I think about interface design for every app I make.
 
 ## What a Watch app actually is
 
-The first thing to understand about Watch apps is that they are not small phone apps. This sounds obvious but it is easy to fall into the trap of treating them that way, and the results of falling into that trap are bad.
+It is easy to treat a Watch app as a small phone app, and the results are bad.
 
 A phone app can afford to present options. It has screen space for navigation, for secondary information, for a settings panel accessible from a gear icon in the corner. Users of phone apps can explore. They can tap around to find things. The cost of a wrong tap is low because recovery is usually just a back button away.
 
 A Watch app is used while your hands are doing something else. You glance at it for a few seconds. You make one decision, maybe two. Then you put your wrist down. The interaction model is so constrained that many things that work fine on a phone simply don't belong on a Watch at all.
 
-For Steepr, this meant the Watch app had exactly one job. Tell the user what tea they're currently steeping and how much time is left. Let them start and stop a steep. Notify them when the steep is done. That's it.
+For Steepr, this meant the Watch app had exactly one job. Tell the user what tea they're currently steeping and how much time is left. Let them start and stop a steep. Notify them when the steep is done.
 
-No library browsing on the Watch. No settings. No history. All of that lives on the phone, where it belongs.
+There is no library browsing, settings or history on the Watch. All of that lives on the phone.
 
 ## The design process is mostly subtraction
 
@@ -65,7 +65,7 @@ When you have no space, you have to make hard decisions. And making hard decisio
 
 I now apply a version of the Watch constraint to every screen I design, even ones that will never run on a Watch. I ask: if I could only show three things on this screen, what would they be? The answer is usually the same three things that should be most prominent anyway. The other things often deserve to be secondary or removed entirely.
 
-The Watch didn't give me this question. The Watch made it impossible to avoid.
+On the Watch, I had no way to avoid that question.
 
 ## One thing I'd tell someone starting Watch development
 

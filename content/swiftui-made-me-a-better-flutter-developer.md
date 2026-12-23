@@ -9,7 +9,7 @@ I started with Flutter. For a couple of years it was essentially my primary mobi
 
 Then I wanted to build a Watch app. WatchKit does not have a Flutter path. So I learned Swift and SwiftUI to build Steepr, and spent several months living in a completely different mental model for building mobile UIs.
 
-When I came back to Flutter after that, something had changed. Not the code I wrote, exactly, but my understanding of why the code I wrote worked or didn't work. SwiftUI had made things visible that Flutter's abstractions had been hiding.
+When I came back to Flutter after that, I wrote much the same code but understood better why it worked or didn't. SwiftUI had shown me things that Flutter's abstractions had been hiding.
 
 ## What SwiftUI forces you to understand
 
@@ -27,23 +27,23 @@ SwiftUI has its own approach: the Observation framework (and before that, Combin
 
 Working within a more constrained system made me think harder about the decisions I was making. In Flutter with Riverpod, I could reach for a provider almost anywhere. In SwiftUI, I had to think more carefully about where state lived, who owned it, and how it should flow. The constraints pushed me toward clearer architecture.
 
-When I came back to Flutter, I found myself applying that same discipline voluntarily. Not reaching for a global state provider just because I could, but thinking about what actually needed to be shared and what could stay local. The codebase for Patterns, which I built in Flutter after Steepr, is cleaner than my earlier Flutter work for this reason.
+When I came back to Flutter, I found myself applying that same discipline voluntarily. I thought about what needed to be shared and what could stay local before reaching for a global state provider. The codebase for Patterns, which I built in Flutter after Steepr, is cleaner than my earlier Flutter work for this reason.
 
-## Platform conventions are not stylistic preferences
+## Users notice when platform conventions are missing
 
-This is maybe the most important thing SwiftUI taught me, and it's about something bigger than UI code.
+This is maybe the most important thing SwiftUI taught me.
 
-iOS has conventions. The way sheets present and dismiss. The behavior of navigation stacks. The way lists scroll, with their momentum and bounce. The way the keyboard interacts with the content beneath it. These are not arbitrary choices Apple made for aesthetic reasons. They are behaviors users have internalized from years of using iOS devices. They expect them. When they're absent or wrong, users feel it even if they can't articulate why.
+iOS has conventions. The way sheets present and dismiss. The behavior of navigation stacks. The way lists scroll, with their momentum and bounce. The way the keyboard interacts with the content beneath it. People have learned these behaviors over years of using iOS devices, and they expect them. When they're absent or wrong, users feel it even if they can't say why.
 
 Flutter's cross-platform nature means it has to make compromises with these conventions. When you build a Flutter app, you're getting a widget system that can approximate iOS conventions reasonably well, but you're not getting the native implementation of them. The momentum scrolling is close but not the same. The keyboard behavior is handled by the framework in a way that sometimes differs from what a native app would do.
 
-This is not a reason to not use Flutter. For many apps, the difference is small enough that it doesn't matter. Flutter apps can feel great. But the difference exists, and understanding it makes you a better Flutter developer because you know what you need to work harder to preserve versus where the framework handles it for you.
+I still use Flutter. For many apps, the difference is small enough that it doesn't matter, and Flutter apps can feel great. But the difference exists, and understanding it makes you a better Flutter developer because you know what you need to work harder to preserve versus where the framework handles it for you.
 
 I now invest more attention in the platform-specific details when I'm building Flutter apps. I test on both platforms and treat each one seriously rather than assuming that getting it right on one means it's right on the other. I look specifically for places where the Flutter behavior diverges from native expectations.
 
 ## Some things Flutter does better
 
-This is not an argument that Swift/SwiftUI is superior. There are things Flutter does better than native that I genuinely miss when I'm building iOS-only.
+There are things Flutter does better than native that I miss when I'm building iOS-only.
 
 Hot reload is the obvious one. Being able to change a widget and see the result immediately without losing application state is legitimately fantastic for UI iteration. Xcode previews exist, but they're more fragile and the feedback loop is slower.
 
@@ -55,7 +55,7 @@ The skill that matters is knowing what each platform trades away and what it giv
 
 ## What I'd tell someone starting out
 
-If you're building mobile apps, I think there's real value in spending meaningful time with both native and cross-platform approaches at some point. Not to pick a winner, but because each teaches you things about mobile UI that the other obscures.
+If you're building mobile apps, I think there's real value in spending meaningful time with both native and cross-platform approaches at some point. Each teaches you things about mobile UI that the other hides.
 
 The constraints you encounter in native development give you insight into why cross-platform frameworks make the choices they do. The flexibility of cross-platform development shows you how much of what feels like platform necessity is actually platform convention.
 

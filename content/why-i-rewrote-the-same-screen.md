@@ -5,7 +5,7 @@ date: "01-07-2026"
 description: "The entry screen in Patterns went through four complete rewrites. What each one got wrong and what the process taught me about design decisions I thought were resolved."
 ---
 
-The entry screen in Patterns, the screen you see when you sit down to write a journal entry, has been completely rewritten four times. Not iterated. Not refined. Rewritten from scratch, with a different layout, different components, and in one case a different fundamental model for how the screen worked.
+The entry screen in Patterns, the screen you see when you sit down to write a journal entry, has been rewritten from scratch four times, with a different layout, different components, and in one case a different fundamental model for how the screen worked.
 
 This might sound like a failure of planning. It was, in some ways. But it was also how I found out what the screen actually needed to be, which I could not have known without building and living with each version.
 
@@ -25,7 +25,7 @@ This was the most literal interpretation of the requirements. It captured the da
 
 It was also cold and clinical. The experience of filling it out felt like a medical intake form. The thing that was supposed to help you process anxiety introduced a different kind of friction: the feeling of being assessed rather than supported.
 
-I used it myself for two weeks and hated it. Not because it didn't work, but because it didn't feel like something I'd want to open when I was already anxious.
+I used it myself for two weeks and hated it. It worked, but I wouldn't have wanted to open it when I was already anxious.
 
 ## Version two: The document
 
@@ -51,7 +51,7 @@ This told me something important: the writing was the part that mattered most to
 
 Version four puts the text field first and large, taking up most of the screen. The structured fields (anxiety rating, exposure type) are accessible but not primary, tucked below the text in a way that's easy to fill in but not required before saving. The save action is a single button that captures whatever you've filled in, whether that's everything or just the text.
 
-The result is an entry experience that adapts to the user's state. When they have time and energy, they fill in everything. When they're in a difficult moment and just need to write, they write. Both are valid. Both produce useful data.
+The result is an entry experience that adapts to the user's state. When they have time and energy, they fill in everything. When they're in a difficult moment and just need to write, they write. Both produce useful data.
 
 ## What four rewrites actually taught me
 
@@ -61,8 +61,8 @@ The second lesson is about the difference between what users say and what they d
 
 The third lesson is about the cost of the wrong abstraction. Each of the first three versions built a specific model for how journaling works: the form model, the document model, the conversation model. Each model had real advantages but each also had cases where it actively worked against the user. Version four is less elegant as a model but more flexible as a product, because it doesn't commit the user to a particular way of interacting.
 
-The fourth lesson is the hardest to accept: sometimes you need to throw it away. Not iterate. Throw it away and start again with what you know now. This is expensive in time and slightly defeating in feeling, but it produces better outcomes than continuing to polish something that has a fundamental problem.
+The fourth lesson is the hardest to accept: sometimes you need to throw it away and start again with what you know now. This is expensive in time and slightly defeating in feeling, but it produces better outcomes than continuing to polish something that has a fundamental problem.
 
-I've applied this to other screens since. Not necessarily going through four complete rewrites, but being willing to scrap and restart when iteration isn't moving in the right direction. The willingness to throw away work is one of the more useful things a designer-developer can develop.
+I've applied this to other screens since. I'm more willing to scrap and restart when iteration isn't moving in the right direction. The willingness to throw away work is one of the more useful things a designer-developer can develop.
 
 Version four isn't the last version. I have ideas about what version five might look like. But it's the first one that I'd describe as genuinely good, and I couldn't have arrived at it without building three versions that weren't.

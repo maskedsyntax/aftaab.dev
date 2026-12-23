@@ -15,7 +15,7 @@ The initial reason was cost. Hosted services at the scale I operate are either f
 
 A Hetzner VPS with 4 cores and 8GB of RAM costs around $15 a month and can run many small services simultaneously. Once you're past the learning curve of managing your own server, the economics are straightforwardly better at this scale.
 
-But cost was the initial reason, not the main reason I've stayed with it.
+Cost got me started, but I've stayed for other reasons.
 
 ## The ownership argument
 
@@ -33,7 +33,7 @@ None of this means managed services are bad. They're the right choice for a lot 
 
 There is a category of knowledge that you only get from running your own infrastructure, and it compounds over time.
 
-Understanding how nginx works, actually works, not just how to paste a config from StackOverflow. Knowing what happens when a process runs out of memory. Understanding TCP connections well enough to diagnose a networking problem. Knowing how Docker networking works between containers and between the container and the host.
+Understanding nginx well enough to write a config instead of pasting one from StackOverflow. Knowing what happens when a process runs out of memory. Understanding TCP connections well enough to diagnose a networking problem. Knowing how Docker networking works between containers and between the container and the host.
 
 This knowledge is broadly applicable. It's made me better at debugging production issues even when I'm working on something that runs on managed infrastructure. It's made me a better collaborator on infrastructure decisions. It's given me intuitions about performance and reliability that I could not have gotten from a managed service that abstracts all of this away.
 
@@ -47,11 +47,11 @@ Coolify is a self-hosted PaaS that runs on your own server and provides a web in
 
 A new deployment now takes minutes rather than an afternoon. SSL is automatic. The proxy configuration is handled. I still understand what Coolify is doing, which means I can debug it when something goes wrong, but I'm not doing it by hand every time.
 
-This matters for the cost argument. The main cost of self-hosting is not money. It's time. Coolify has reduced that cost enough that the tradeoff feels clearly positive for the kinds of projects I build.
+This matters for the cost argument. The main cost of self-hosting is time. Coolify has reduced that cost enough that the tradeoff feels clearly positive for the kinds of projects I build.
 
 ## When self-hosting stops making sense
 
-I self-host almost everything. Not everything. There are cases where the managed service wins clearly.
+I self-host almost everything, but there are cases where the managed service wins clearly.
 
 Complex databases at scale. Postgres at small scale on your own server is fine. Postgres with high write volume, replication requirements, and backups you can't afford to get wrong is a different situation. Managed database services exist for good reasons and enterprise-scale data is one of them.
 

@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllBlogs, getBlogBySlug } from "@/lib/getBlogs";
 import Link from "next/link";
-import { Support } from "@/components/support";
 import { formatDate, toISODate } from "@/lib/dates";
 import { JsonLd } from "@/lib/json-ld";
 import { siteUrl, siteName } from "@/lib/site";
@@ -140,9 +139,6 @@ export default async function BlogPost({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: htmlContent }}
         />
       </article>
-      <div className="mt-16">
-        <Support>If this post was useful, you can buy me a coffee.</Support>
-      </div>
       <p className="mt-12">
         <Link href="/blog" className="text-link">
           All posts

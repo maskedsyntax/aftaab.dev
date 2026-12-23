@@ -22,6 +22,21 @@ const mdMinimal = new MarkdownIt({
   typographer: false,
 });
 
+/** Links to other sites open in a new tab; links within this one don't. */
+for (const md of [mdFull, mdMinimal]) {
+  md.renderer.rules.link_open = (tokens, idx, options, _env, self) => {
+    const href = String(tokens[idx].attrGet("href") ?? "");
+    if (
+      /^https?:\/\//.test(href) &&
+      !/^https?:\/\/(www\.)?aftaab\.dev(\/|$)/.test(href)
+    ) {
+      tokens[idx].attrSet("target", "_blank");
+      tokens[idx].attrSet("rel", "noopener noreferrer");
+    }
+    return self.renderToken(tokens, idx, options);
+  };
+}
+
 export function renderBlogMarkdown(source: string): string {
   const text = typeof source === "string" ? source : String(source ?? "");
   try {

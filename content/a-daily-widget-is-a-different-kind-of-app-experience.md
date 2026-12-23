@@ -15,7 +15,7 @@ Glowe's main experience is a daily ritual: reflect on how you feel, find an affi
 
 If I tried to compress the entire app into the widget, it would become a tiny menu. A line of text is a better fit. It can be read while unlocking the phone and carried into the day without opening anything.
 
-That does not make the widget a substitute for the app. It is a different entry point with a smaller promise: offer one useful thought at the moment it is seen.
+The widget has a smaller job than the app: offer one useful thought at the moment it is seen.
 
 ## Repetition is part of the design problem
 
@@ -27,6 +27,6 @@ The rest of Glowe can be more interactive. A check-in is a choice. A saved affir
 
 Glowe stores personal reflections locally in its account-free flow. That is especially important when the product asks someone how they feel. The widget can surface a daily line without placing a private note or mood history where anyone glancing at the phone could read it.
 
-This is a small example of a broader rule: not every piece of useful app data belongs on every surface. The home screen is public enough that restraint is part of care.
+The home screen is public enough that some app data should stay off it.
 
 I used to think of widgets as previews of apps. I now think of a good widget as an app experience with a stricter question. What remains valuable if someone gives it one second, makes no tap, and moves on?

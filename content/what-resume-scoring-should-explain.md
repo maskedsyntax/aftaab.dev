@@ -7,7 +7,7 @@ description: "Rezumate's score is useful only when it shows the evidence, the li
 
 It is easy to make a resume app return a number. The harder question is what a person should do with it. If Rezumate says a resume scored 68, that number alone does not explain whether the issue is a missing skill, a parsing problem, a weak bullet, or a job description that does not match the person's experience.
 
-I wanted the score to open a conversation with the document, not end it.
+I wanted the score to send people back into the document.
 
 ## Show the parts behind the total
 
@@ -27,4 +27,4 @@ A resume contains a name, contact details, career history, and often information
 
 That has a product consequence: the app has to do useful work within the device's limits. The result is a deterministic assessment rather than a remote service that can improvise an answer. For this kind of document, I prefer an explanation a person can question over a confident paragraph they cannot trace.
 
-If a scoring tool cannot show why a number changed, the number is decoration. The useful product is the set of honest, specific edits someone can make after seeing it.
+If a scoring tool cannot show why a number changed, the number is no help. What helps is the set of honest, specific edits someone can make after seeing it.

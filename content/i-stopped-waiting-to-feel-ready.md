@@ -7,7 +7,7 @@ description: "The story of building Steepr, my first native iOS app. Why readine
 
 The idea for Steepr came from a genuinely embarrassing place. I was making tea, forgot about it, and came back to a cold cup. I thought: I should make an app for this. Then I thought: that's a ridiculous reason to build an app. Then I made it anyway.
 
-It took about four months from that moment to the App Store. Four months for a tea timer. On paper that sounds like too long. In practice it was one of the more important things I've done.
+It took about four months from that moment to the App Store. Four months for a tea timer. That sounds like too long, but it was one of the more important things I've done.
 
 ## Why a tea timer took four months
 
@@ -27,7 +27,7 @@ But I kept going, partly out of stubbornness and partly because the Watch integr
 
 Here is what I noticed about my own psychology during those four months: the feeling of readiness never came. Not once did I think "okay, this is ready to ship." What happened instead was that I ran out of things to improve, and eventually had to choose between shipping an imperfect app or never shipping at all.
 
-This is embarrassing to admit because I had shipped apps before. I knew intellectually that readiness is not a state you arrive at, it's a story you tell yourself to justify shipping. But knowing a thing and feeling a thing are two separate operations, and the feeling kept asking for more.
+This is embarrassing to admit because I had shipped apps before. I knew I was never going to feel completely ready, and I still kept finding more to do.
 
 More polish on the empty state. A better onboarding screen. The icon needed another revision. The app description wasn't hitting right. Every time I cleared one item off the list, I found two more to add.
 
@@ -49,8 +49,8 @@ Every app I've shipped since Steepr has gone through the same arc. A period wher
 
 The middle period is where most things die. You've lost the novelty of starting but you haven't hit the satisfaction of finishing. The work is hard to describe to people because nothing is visually different yet, just better. Progress is invisible. It's the phase where being a solo builder is most isolating.
 
-What I've learned to do in that phase is reduce scope aggressively. Not because the features I cut aren't good ideas, but because shipping a smaller thing now is almost always better than shipping a larger thing later. You learn more from a shipped app in a week than from six more weeks of building in private.
+What I've learned to do in that phase is reduce scope aggressively. The features I cut are often good ideas, but shipping a smaller thing now is almost always better than shipping a larger thing later. You learn more from a shipped app in a week than from six more weeks of building in private.
 
 Steepr did not have everything I wanted it to have on launch day. It still doesn't. There are features I've been thinking about adding for months. But it's in people's hands, doing what it does, which is something my private Xcode project could never do.
 
-Readiness is a feeling that shows up after you ship, when you see the thing working in someone else's life. Before that, you're just waiting.
+I only felt ready after I shipped, when I saw the app working in someone else's life.

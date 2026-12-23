@@ -5,7 +5,7 @@ date: "02-04-2026"
 description: "A small habit that saved me from a recurring problem. Typography decisions that look right in a design file can fall apart completely in code."
 ---
 
-At some point I started doing something that felt slightly neurotic and turned out to be one of the better habits I've developed: before I design a single screen, I install the typefaces I'm planning to ship with and set them up in Figma. Not placeholder fonts. Not system defaults. The actual fonts.
+At some point I started doing something that felt slightly neurotic and turned out to be one of the better habits I've developed: before I design a single screen, I install the typefaces I'm planning to ship with and set them up in Figma.
 
 The reason for this is that I kept designing with fonts I liked and then either discovering that they didn't work in the implementation or that I was approximating something different from what the font actually delivered at small sizes and in real contexts.
 
@@ -15,7 +15,7 @@ When you're designing a mobile app, Figma gives you a smooth, slightly idealized
 
 Then you build it. You put it on a device. And the text looks... close, but not quite the same. Maybe the weight feels lighter than it did in the design. Maybe the line height that looked generous in Figma now feels too loose. Maybe the small-size text that was readable in the design file is now slightly harder to parse on an actual phone screen.
 
-This is not a rendering bug. This is the difference between how type looks in a design tool and how it looks in a real rendering environment, on real hardware, with real subpixel rendering, at real brightness levels, held in a real hand.
+Nothing is broken. Type looks different in a design tool than it does on a phone in your hand, with its own subpixel rendering and brightness.
 
 You can close some of this gap by designing at accurate device resolutions and testing screenshots constantly. But the most reliable way I've found is to just design with the font you're going to ship, in the sizes you're going to ship it, from the beginning.
 
@@ -49,6 +49,6 @@ There is a version of this discussion that is about whether to use custom typefa
 
 I use custom typefaces when they're doing specific design work that the system font can't do. For Steepr, I wanted a slightly warmer, more craft-oriented feel than SF Pro gives you. For Patterns, I wanted something that felt calm and journalistic. For web products, I have more flexibility and usually use a custom pairing.
 
-But when I use a custom typeface, I commit to it fully and test it at every size across multiple devices. Not because I'm obsessive, but because it's faster in the end than discovering problems after you think the design is done.
+But when I use a custom typeface, I commit to it fully and test it at every size across multiple devices. It's faster in the end than discovering problems after you think the design is done.
 
 Type is not something you can fix cheaply at the end. Get it into the real environment early and live with it there.

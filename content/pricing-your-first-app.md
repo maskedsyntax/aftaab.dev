@@ -23,7 +23,7 @@ I briefly tried to rationalize a price by estimating my development hours and di
 
 First, you don't know your sales volume. You have no data. You're estimating a number you have no basis for estimating, and then using that number to justify another number. The math feels rigorous but it's circular.
 
-Second, the value of software is not determined by the labor that went into it. A solo developer spending three months on an app doesn't automatically produce something more valuable than a developer spending two weeks on a different app. Value to the user is what determines price, and value to the user is determined by what the app does for them, not by how long it took you to build.
+Second, the value of software is not determined by the labor that went into it. A solo developer spending three months on an app doesn't automatically produce something more valuable than a developer spending two weeks on a different app. People pay for what the app does for them. How long it took you to build doesn't come into it.
 
 ## What actually matters when you have no data
 
@@ -47,8 +47,6 @@ If I were doing it again, I would start higher. The App Store lets you lower pri
 
 I would also think harder about whether a subscription made sense. I defaulted to one-time purchase partly because I have a personal preference for them as a user, but there are products where a subscription is genuinely the right model because the ongoing costs and ongoing value both justify it. Letting my own preferences as a user influence the business model of the product was probably not the right call.
 
-## The honest answer
+## There is no formula
 
-There is no formula. You're making a decision with limited information, and you'll know if it was wrong only after you've shipped and watched the data for a while. The goal is not to find the perfect price before you launch. The goal is to find a price you can defend, that reflects your confidence in the product, and that gives you information you can act on.
-
-Then you ship, watch what happens, and adjust.
+You're making a decision with limited information, and you'll know if it was wrong only after you've shipped and watched the data for a while. Before launch, I just want a price I can defend, that reflects my confidence in the product and gives me information I can act on. After that I watch what happens and adjust.

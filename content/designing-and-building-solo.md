@@ -9,7 +9,7 @@ There is a version of the designer-developer handoff problem that nobody talks a
 
 I went through a phase early in my building practice where I would design something carefully in Figma, get it looking exactly right, and then sit down to implement it and immediately start making compromises I hadn't thought through. The spacing was slightly off. The font size that looked right in the design file looked too large in code. The interaction I'd designed assumed a tap target size that was too small for a real finger on a real phone. The component hierarchy I'd drawn didn't map cleanly onto how SwiftUI actually wants to be structured.
 
-None of this happened because I was bad at design or bad at engineering. It happened because I was treating them as sequential phases instead of simultaneous ones.
+This kept happening because I was treating design and engineering as two phases, one after the other.
 
 ## The handoff problem in its original form
 
@@ -31,9 +31,9 @@ And in some ways it was harder to navigate than the multi-person version. When a
 
 The shift that helped most was stopping the notion that design comes before code. I now do both at the same time, constantly moving between them.
 
-I'll sketch out an idea in Figma, then jump into Xcode or a Flutter project and try to actually build it. Not a polished prototype, just enough to feel how the real constraints push back. Then I go back and adjust the design based on what I learned. Then I refine the code. They inform each other in a tight loop rather than a long sequence.
+I'll sketch out an idea in Figma, then jump into Xcode or a Flutter project and try to build it, just enough to feel how the real constraints push back. Then I go back and adjust the design based on what I learned. Then I refine the code. They inform each other in a tight loop rather than a long sequence.
 
-This is slower in the short term and faster in the long term. Slower because you're context-switching more. Faster because you're not spending days on designs that will require significant renegotiation once you hit the implementation.
+The context-switching makes it slower at first, but it saves the days I used to spend on designs that fell apart once I started implementing them.
 
 The other thing that helped was learning to notice which design decisions were load-bearing and which were decorative. Some things I designed were essential to the experience I was trying to create and worth the engineering cost to get right. Some things were preferences that felt important while I was in the design file but would look fine if slightly adjusted in code. Learning to tell the difference meant I could be stubborn about the right things and flexible about the rest.
 

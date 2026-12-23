@@ -21,12 +21,12 @@ The same principle applies to a timer, a journal, or a camera. Each has a centra
 
 Rise & Rattle is designed for people sharing a device. The app does not need a matchmaking queue or a social graph to make play happen. It needs turn handoff to feel natural when the phone or tablet is passed to someone else.
 
-That puts attention on small, physical details: readable board positions, a clear turn change, and enough time to understand the result of a roll. The software sits between people who are already together. Its job is to support their game, not to become the center of attention.
+That puts attention on small, physical details: readable board positions, a clear turn change, and enough time to understand the result of a roll. The software sits between people who are already together. Its job is to support their game and stay out of the way.
 
 ## Finishing changed the scale of later decisions
 
 I wrote before about [what shipping five apps taught me](/blog/what-shipping-5-apps-actually-taught-me-about-finishing-things). Rise & Rattle matters in that story because it was the first time I had to stop adjusting details and make an app available to strangers.
 
-The lesson was not that every future product should be this small. It was that a complete small product can teach more than an ambitious unfinished one. App review, the icon, the store listing, device behavior, and the feeling of a real user opening it all became concrete after that release.
+I came away thinking that a complete small product can teach more than an ambitious unfinished one. App review, the icon, the store listing, device behavior, and the feeling of a real user opening it all became concrete after that release.
 
 When a newer project expands in every direction, I think back to the board game. Can I name the loop? Can someone understand the next action? If the answer is unclear, the feature list is probably ahead of the product.
