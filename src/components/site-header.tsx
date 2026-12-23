@@ -23,7 +23,13 @@ export function SiteHeader() {
           <Link href="/#apps" className="nav-link">
             Apps
           </Link>
-          <Link href="/#open-source" className="nav-link hidden min-[420px]:block">
+          <Link href="/#saas" className="nav-link hidden md:block">
+            SaaS
+          </Link>
+          <Link href="/#ml" className="nav-link hidden md:block">
+            ML
+          </Link>
+          <Link href="/#open-source" className="nav-link hidden md:block">
             Open source
           </Link>
           <Link href="/blog" className="nav-link">

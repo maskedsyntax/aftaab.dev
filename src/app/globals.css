@@ -50,50 +50,45 @@
     @apply font-mono text-[13px] tracking-[-0.01em] text-soft;
   }
 
-  /* On phones the description drops under the name. */
-  .project-row {
-    @apply grid items-center gap-x-3 leading-6;
-    grid-template: "logo name detail" auto ". description description" auto / 24px 1fr auto;
+  /* Phones show the detail beside the name and leave the link out. */
+  .list-row {
+    @apply grid rounded-xl px-3 py-2.5 leading-6;
+    grid-template:
+      "icon name detail" auto
+      "icon description description" auto / auto auto minmax(0, 1fr);
   }
 
-  .project-logo {
-    grid-area: logo;
+  .list-row-icon {
+    @apply mr-3.5 mt-0.5 md:mr-4 md:mt-1;
+    grid-area: icon;
   }
 
-  .project-description {
+  .list-row-name {
+    @apply whitespace-nowrap font-medium;
+    grid-area: name;
+  }
+
+  .list-row-link {
+    @apply row-detail ml-3 hidden truncate text-right leading-6 md:block;
+    grid-area: link;
+  }
+
+  .list-row-description {
+    @apply text-pretty font-mono text-[13px] leading-5 tracking-[-0.03em] text-soft md:text-sm md:leading-6 md:tracking-[-0.02em];
     grid-area: description;
   }
 
-  .project-detail {
+  .list-row-detail {
+    @apply row-detail ml-3 truncate text-right text-[11px] leading-6 md:ml-6 md:text-[13px];
     grid-area: detail;
   }
 
-  @screen sm {
-    .project-row {
-      grid-template: "logo name description detail" auto / auto auto minmax(
-          0,
-          1fr
-        ) auto;
-      column-gap: 0;
-    }
-
-    .project-logo {
-      margin-right: 0.875rem;
-    }
-
-    .project-description {
-      @apply truncate;
-    }
-
-    .project-description::before {
-      content: "/";
-      content: "/" / "";
-      margin-inline: 0.55em;
-      opacity: 0.55;
-    }
-
-    .project-detail {
-      margin-left: 1.5rem;
+  @screen md {
+    .list-row {
+      grid-template:
+        "icon name link link" auto
+        "icon description description detail" auto / auto auto minmax(0, 1fr)
+        auto;
     }
   }
 
@@ -104,8 +99,8 @@
 
     /*
      * The intro is exactly as tall as the photo: the capitals of the name meet
-     * its top edge and the links' baseline meets its bottom. The negative
-     * margins remove the space the font leaves above and below.
+     * its top edge and the link icons sit on its bottom. The negative margin
+     * removes the space the font leaves above the name.
      */
     .intro {
       @apply flex flex-col;
@@ -115,10 +110,6 @@
 
     .intro h1 {
       margin-top: -0.1655em;
-    }
-
-    .intro-links {
-      margin-bottom: -0.441em;
     }
   }
 
@@ -141,17 +132,6 @@
   .logo-tile {
     border-radius: 23%;
     box-shadow: 0 0 0 1px rgb(var(--ink) / 0.08);
-  }
-
-  /* Pointing at one row quiets the others. */
-  .dim-list li {
-    transition: opacity 240ms ease;
-  }
-
-  @media (hover: hover) {
-    .dim-list:hover li:not(:hover) {
-      opacity: 0.65;
-    }
   }
 
   .eclipse-disc {

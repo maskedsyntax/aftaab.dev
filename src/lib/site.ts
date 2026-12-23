@@ -6,7 +6,7 @@ export const siteName = "Aftaab Siddiqui";
 export const siteTagline = "App developer and designer" as const;
 
 export const defaultDescription =
-  "Aftaab Siddiqui is an independent developer and product designer in India. He makes apps for iPhone, Mac, Apple Watch and Android, and open-source tools for developers.";
+  "Aftaab Siddiqui is an independent developer and designer in India, making apps for iPhone, Mac, Apple Watch and Android, and open-source machine learning tools.";
 
 export const socials = {
   email: "aftaab@aftaab.dev",

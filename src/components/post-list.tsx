@@ -10,7 +10,7 @@ export function PostList({
   withYear?: boolean;
 }) {
   return (
-    <ul className="dim-list -mx-3 mt-3">
+    <ul className="-mx-3 mt-3">
       {posts.map((post) => (
         <li key={post.slug}>
           <Link

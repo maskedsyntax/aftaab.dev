@@ -1,4 +1,4 @@
-import { Glyph } from "@/components/glyph";
+import { KofiGlyph } from "@/components/glyph";
 import { socials } from "@/lib/site";
 
 export function Support({ children }: { children: React.ReactNode }) {
@@ -13,7 +13,7 @@ export function Support({ children }: { children: React.ReactNode }) {
         rel="noopener noreferrer"
         className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-sun px-6 py-3 font-medium text-[#18181b] transition-[filter] hover:brightness-110"
       >
-        <Glyph name="kofi" className="h-5 w-5" />
+        <KofiGlyph className="h-5 w-5" />
         Buy me a coffee
       </a>
     </div>

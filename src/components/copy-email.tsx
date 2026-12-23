@@ -21,7 +21,7 @@ export function CopyEmail({ email }: { email: string }) {
           () => {},
         );
       }}
-      className="row-detail rounded-xl px-3 py-1.5 leading-6 transition-colors hover:text-ink"
+      className="row-detail rounded-xl px-3 py-2.5 leading-6 transition-colors hover:text-ink"
     >
       {copied ? "Copied" : "Copy"}
     </button>
